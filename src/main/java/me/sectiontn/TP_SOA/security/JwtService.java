@@ -1,8 +1,11 @@
-package com.ranimbelguith.TP_SOA.security;
+package me.sectiontn.TP_SOA.security;
 
 import java.time.Instant;
+import java.util.Base64;
+import java.util.List;
 
 import javax.crypto.SecretKey;
+import javax.crypto.spec.SecretKeySpec;
 
 import com.nimbusds.jose.JWSAlgorithm;
 import com.nimbusds.jose.jwk.JWK;
@@ -36,8 +39,8 @@ public class JwtService {
             @Value("${app.security.jwt.secret}") String secretBase64,
             @Value("${app.security.jwt.expiration-seconds}") long expirationSeconds) {
 
-        SecretKey secretKey = new javax.crypto.spec.SecretKeySpec(
-                java.util.Base64.getDecoder().decode(secretBase64), "HmacSHA256");
+        SecretKey secretKey = new SecretKeySpec(
+                Base64.getDecoder().decode(secretBase64), "HmacSHA256");
 
         JWK jwk = new OctetSequenceKey.Builder(secretKey)
                 .keyID("tp-soa-hs256")
@@ -59,7 +62,7 @@ public class JwtService {
                 .subject(username)
                 .issuedAt(now)
                 .expiresAt(now.plusSeconds(expirationSeconds))
-                .claim("roles", java.util.List.of("USER"))
+                .claim("roles", List.of("USER"))
                 .build();
 
         JwsHeader header = JwsHeader.with(MacAlgorithm.HS256)

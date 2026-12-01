@@ -1,4 +1,4 @@
-package com.ranimbelguith.TP_SOA.entity;
+package me.sectiontn.TP_SOA.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

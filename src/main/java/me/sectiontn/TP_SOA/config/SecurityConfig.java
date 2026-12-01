@@ -1,4 +1,4 @@
-package com.ranimbelguith.TP_SOA.config;
+package me.sectiontn.TP_SOA.config;
 
 import java.util.Base64;
 
@@ -37,6 +37,8 @@ public class SecurityConfig {
                         .requestMatchers("/error").permitAll()
                         // Page d'accueil (documentation de l'API)
                         .requestMatchers(HttpMethod.GET, "/").permitAll()
+                        // Documentation Swagger / OpenAPI
+                        .requestMatchers(HttpMethod.GET, "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         // Récupération du jeton : accessible sans authentification
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
                         // Toutes les méthodes GET de l'API : publiques

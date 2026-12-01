@@ -1,7 +1,7 @@
-package com.ranimbelguith.TP_SOA;
+package me.sectiontn.TP_SOA;
 
-import com.ranimbelguith.TP_SOA.entity.StudentEntity;
-import com.ranimbelguith.TP_SOA.repository.StudentRepository;
+import me.sectiontn.TP_SOA.entity.StudentEntity;
+import me.sectiontn.TP_SOA.repository.StudentRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

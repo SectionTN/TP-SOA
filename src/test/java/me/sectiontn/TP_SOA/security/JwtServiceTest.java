@@ -1,4 +1,4 @@
-package com.ranimbelguith.TP_SOA.security;
+package me.sectiontn.TP_SOA.security;
 
 import java.util.Base64;
 
@@ -22,11 +22,11 @@ class JwtServiceTest {
     void generateTokenShouldReturnSignedJwtWithSubject() {
         JwtService jwtService = new JwtService(SECRET, 180);
 
-        String token = jwtService.generateToken("Ranim");
+        String token = jwtService.generateToken("Rayen");
 
         assertNotNull(token);
         Jwt jwt = decoder().decode(token);
-        assertEquals("Ranim", jwt.getSubject());
+        assertEquals("Rayen", jwt.getSubject());
         assertEquals("tp-soa", jwt.getClaimAsString("iss"));
         assertNotNull(jwt.getExpiresAt());
     }
@@ -34,7 +34,7 @@ class JwtServiceTest {
     @Test
     void tamperedTokenShouldBeRejected() {
         JwtService jwtService = new JwtService(SECRET, 180);
-        String token = jwtService.generateToken("Ranim");
+        String token = jwtService.generateToken("Rayen");
         String tamperedToken = token.substring(0, token.length() - 4) + "AAAA";
 
         assertThrows(Exception.class, () -> decoder().decode(tamperedToken));

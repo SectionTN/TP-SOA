@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "TP-SOA - API Etudiants (Ranim Belguith)",
+    "name": "TP-SOA - API Etudiants (Rayen Sbai)",
     "_postman_id": "a1b2c3d4-0000-4000-8000-000000000001",
     "description": "Collection pour tester l'API TP-SOA.\n\nORDRE D'UTILISATION :\n1. '1. Login' -> recupere le token automatiquement\n2. '2. Lister' -> liste publique\n3. '3. Ajouter' -> utilise le token automatiquement\n4. '4. Modifier' et '5. Supprimer' -> token aussi\n\nPrerequis : l'application doit tourner sur le port 8080.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
@@ -51,8 +51,8 @@
         "auth": {
           "type": "basic",
           "basic": [
-            { "key": "username", "value": "Ranim", "type": "string" },
-            { "key": "password", "value": "Ranim1234", "type": "string" }
+            { "key": "username", "value": "Rayen", "type": "string" },
+            { "key": "password", "value": "Rayen1234", "type": "string" }
           ]
         },
         "url": {
@@ -60,7 +60,7 @@
           "host": ["{{baseUrl}}"],
           "path": ["api", "auth", "login"]
         },
-        "description": "POST obligatoire (GET => 405). Basic Auth : Ranim / Ranim1234.\nLe script 'test' sauvegarde le token dans la variable {{token}}."
+        "description": "POST obligatoire (GET => 405). Basic Auth : Rayen / Rayen1234.\nLe script 'test' sauvegarde le token dans la variable {{token}}."
       }
     },
     {
@@ -70,7 +70,7 @@
         "auth": {
           "type": "basic",
           "basic": [
-            { "key": "username", "value": "Ranim", "type": "string" },
+            { "key": "username", "value": "Rayen", "type": "string" },
             { "key": "password", "value": "mauvaisMdp", "type": "string" }
           ]
         },

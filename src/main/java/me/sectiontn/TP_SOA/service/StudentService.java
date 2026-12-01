@@ -1,4 +1,4 @@
-package com.ranimbelguith.TP_SOA.service;
+package me.sectiontn.TP_SOA.service;
 
 import java.util.List;
 
@@ -6,8 +6,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.ranimbelguith.TP_SOA.entity.StudentEntity;
-import com.ranimbelguith.TP_SOA.repository.StudentRepository;
+import me.sectiontn.TP_SOA.entity.StudentEntity;
+import me.sectiontn.TP_SOA.repository.StudentRepository;
 
 @Service
 public class StudentService {
